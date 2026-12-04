@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>樱色回声 · Sakura Echo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ========== 标题画面 ========== -->
+  <div id="title-screen" class="screen visible">
+    <canvas id="petals-title"></canvas>
+    <div class="title-inner">
+      <div class="title-logo">
+        <div class="title-eyebrow">春日 · 校园纯爱视觉小说</div>
+        <h1>樱色回声</h1>
+        <div class="title-sub">— Sakura Echo —</div>
+      </div>
+      <nav class="title-menu">
+        <button id="btn-start" class="menu-btn">新的开始</button>
+        <button id="btn-continue" class="menu-btn">继续游戏</button>
+        <button id="btn-load" class="menu-btn">读取存档</button>
+        <button id="btn-gallery" class="menu-btn">CG 回想</button>
+        <button id="btn-config" class="menu-btn">设置</button>
+      </nav>
+      <div class="title-footer">双女主线路 · 分支选项 · 多结局 &nbsp;|&nbsp; 剧本与美术均为原创</div>
+    </div>
+  </div>
+
+  <!-- ========== 游戏画面 ========== -->
+  <div id="game-screen" class="screen">
+    <div id="bg-a" class="bg-layer"></div>
+    <div id="bg-b" class="bg-layer"></div>
+    <canvas id="petals-game"></canvas>
+    <div id="char-layer"></div>
+    <div id="cg-layer"></div>
+    <div id="chapter-card"></div>
+
+    <div id="toolbar">
+      <button id="btn-auto" class="tool-btn">自动</button>
+      <button id="btn-skip" class="tool-btn">快进</button>
+      <button id="t-save" class="tool-btn">存档</button>
+      <button id="t-load" class="tool-btn">读档</button>
+      <button id="t-config" class="tool-btn">设置</button>
+      <button id="t-hide" class="tool-btn">隐藏</button>
+      <button id="t-title" class="tool-btn">标题</button>
+    </div>
+
+    <div id="choice-box"></div>
+
+    <div id="dialog-box">
+      <div id="dialog-name"></div>
+      <div id="dialog-text"></div>
+      <div id="next-indicator">▼</div>
+    </div>
+  </div>
+
+  <!-- ========== 结局画面 ========== -->
+  <div id="ending-screen" class="screen">
+    <div id="ending-bg"></div>
+    <div class="ending-overlay">
+      <div class="ending-end">E N D</div>
+      <h2 id="ending-title"></h2>
+      <p id="ending-text"></p>
+      <div class="ending-btns">
+        <button id="end-restart" class="menu-btn">再玩一次</button>
+        <button id="end-title-btn" class="menu-btn">返回标题</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 通用弹窗 ========== -->
+  <div id="modal"><div id="modal-content"></div></div>
+
+</div>
+<script src="js/story.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>
