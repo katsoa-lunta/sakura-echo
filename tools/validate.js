@@ -5,22 +5,36 @@ require('/Coze/Drive/game/sakura-echo/js/story.js');
 const STORY = window.STORY;
 const root = '/Coze/Drive/game/sakura-echo';
 const endings = new Set(), errors = [], routesHit = new Set();
+const routeCastChecks = new Set(), routeCastErrors = new Set();
 let paths = 0, sayCount = 0;
 const checked = new Set();
+function checkRouteCast(route, chars) {
+  const forbidden = route === 'route_koharu' ? ['mio']
+    : route === 'route_mio' ? ['koharu']
+    : ['koharu', 'mio'];
+  forbidden.forEach(name => {
+    if (chars[name]) routeCastErrors.add(`${route} 开场残留立绘: ${name} (在场: ${Object.keys(chars).join(', ')})`);
+  });
+  routeCastChecks.add(route);
+}
 function checkAsset(p) {
   if (checked.has(p)) return;
   checked.add(p);
   if (!fs.existsSync(path.join(root, p))) errors.push('缺失素材: ' + p);
 }
 function run(label, idx, vars, chars) {
-  let guard = 0;
+  let guard = 0, pendingRoute = null;
   while (true) {
     if (++guard > 3000) { errors.push('疑似死循环: ' + label); return; }
     const cmds = STORY.labels[label];
     if (!cmds) { errors.push('未知label: ' + label); return; }
     if (idx >= cmds.length) { errors.push('指令越界: ' + label); return; }
     const c = cmds[idx];
-    if (c.say) { sayCount++; idx++; continue; }
+    if (c.say) {
+      // 在每条线路的首个对白前检查开场可见立绘；此时入口 hide 已执行。
+      if (pendingRoute) { checkRouteCast(pendingRoute, chars); pendingRoute = null; }
+      sayCount++; idx++; continue;
+    }
     idx++;
     if (c.bg) checkAsset(`assets/bg/${c.bg}.png`);
     else if (c.bgm) checkAsset(`assets/bgm/${c.bgm}.mp3`);
@@ -48,6 +62,7 @@ function run(label, idx, vars, chars) {
       else if (m >= 4 && m > k) label = 'route_mio';
       else label = 'route_normal';
       routesHit.add(label + ` (k=${k},m=${m})`);
+      pendingRoute = label;
       idx = 0;
     }
     else if (c.cg) checkAsset(`assets/cg/${c.cg}.png`);
@@ -69,5 +84,10 @@ console.log('线路判定覆盖:', routesHit.size, '种组合');
   if (!endings.has(e)) errors.push('结局不可达: ' + e);
 });
 console.log('素材引用检查:', checked.size, '个文件');
+console.log('立绘残留断言:', [...routeCastChecks].sort().join(', ') || '未执行');
+['route_koharu', 'route_mio', 'route_normal'].forEach(route => {
+  if (!routeCastChecks.has(route)) errors.push('未执行立绘断言: ' + route);
+});
+routeCastErrors.forEach(e => errors.push(e));
 if (errors.length) { console.log('❌ 错误:'); errors.forEach(e => console.log('  -', e)); process.exit(1); }
-console.log('✅ 全部通过：三条结局均可达，无死链，素材完整');
+console.log('✅ 全部通过：三条结局均可达，无死链，素材完整，分线入口无残留立绘');

@@ -146,6 +146,8 @@ window.STORY = {
 
     /* ---------------- 第二章 · 樱祭 ---------------- */
     common2: [
+      { hide: 'koharu' },
+      { hide: 'mio' },
       { chapter: '第二章', title: '樱祭' },
       { bg: 'classroom' },
       { say: 'narr', text: '一周后，学校公布了「樱祭」的安排——樱花满开的周末，校园向所有人开放。' },
@@ -167,6 +169,8 @@ window.STORY = {
     ],
 
     art2: [
+      { hide: 'koharu' },
+      { hide: 'mio' },
       { bg: 'artroom' },
       { show: 'koharu', expr: 'happy', pos: 'center' },
       { say: 'koharu', text: '真的吗？……太好了。' },
@@ -181,6 +185,8 @@ window.STORY = {
     ],
 
     lib2: [
+      { hide: 'koharu' },
+      { hide: 'mio' },
       { bg: 'library' },
       { show: 'mio', expr: 'normal', pos: 'center' },
       { say: 'mio', text: '成交！那从明天开始，你就是旧书咖啡的正式店员二号了。' },
@@ -209,6 +215,8 @@ window.STORY = {
 
     /* ---------------- 天台 · 午休 ---------------- */
     lunch: [
+      { hide: 'koharu' },
+      { hide: 'mio' },
       { bg: 'rooftop' },
       { say: 'narr', text: '某个忙碌的中午，我逃也似的躲上了天台。春风把云推得很快，影子在地面上一路小跑。' },
       { say: 'narr', text: '然而天台已经有人了。' },
@@ -248,6 +256,8 @@ window.STORY = {
 
     /* ---------------- 第三章 · 樱祭前夜 ---------------- */
     chapter3: [
+      { hide: 'koharu' },
+      { hide: 'mio' },
       { chapter: '第三章', title: '樱祭前夜' },
       { bg: 'classroom' },
       { say: 'narr', text: '樱祭前夜。夕阳把教室染成温暖的橘色，黑板上写着明天的值班表。' },
@@ -301,6 +311,8 @@ window.STORY = {
 
     /* ---------------- 小春线 · 你画中的春天 ---------------- */
     route_koharu: [
+      { hide: 'koharu' },
+      { hide: 'mio' },
       { chapter: '小春线', title: '你画中的春天' },
       { bg: 'sakura_road' },
       { bgm: 'daily' },
@@ -335,6 +347,8 @@ window.STORY = {
 
     /* ---------------- 澪线 · 书页间的春风 ---------------- */
     route_mio: [
+      { hide: 'koharu' },
+      { hide: 'mio' },
       { chapter: '澪线', title: '书页间的春风' },
       { bg: 'library' },
       { bgm: 'daily' },
@@ -370,6 +384,8 @@ window.STORY = {
 
     /* ---------------- 普通结局 · 樱花落下的季节 ---------------- */
     route_normal: [
+      { hide: 'koharu' },
+      { hide: 'mio' },
       { chapter: '终章', title: '樱花落下的季节' },
       { bg: 'sakura_road' },
       { bgm: 'daily' },
