@@ -18,7 +18,8 @@
   const CG_LIST = [
     { id: 'title', name: '樱色回声 · 主视觉', always: true },
     { id: 'koharu_end', name: '小春线 · 你画中的春天' },
-    { id: 'mio_end', name: '澪线 · 书页间的春风' }
+    { id: 'mio_end', name: '澪线 · 书页间的春风' },
+    { id: 'graduation', name: '普通结局 · 樱祭合影' }
   ];
 
   const S = {
@@ -548,7 +549,7 @@
   /* ---------------- 启动 ---------------- */
   // 预加载立绘与背景
   Object.keys(EXPRS).forEach(n => EXPRS[n].forEach(ex => { const i = new Image(); i.src = ASSET.char(n, ex); }));
-  ['sakura_road', 'classroom', 'artroom', 'library', 'rooftop', 'night_sakura'].forEach(b => { const i = new Image(); i.src = ASSET.bg(b); });
+  ['sakura_road', 'classroom', 'artroom', 'library', 'rooftop', 'night_sakura', 'festival'].forEach(b => { const i = new Image(); i.src = ASSET.bg(b); });
 
   makePetals(el.petalsTitle, 26);
   makePetals(el.petalsGame, 16);
