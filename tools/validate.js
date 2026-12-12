@@ -1,9 +1,9 @@
 /* 《樱色回声》剧本全路径遍历验证 */
 const fs = require('fs'), path = require('path');
 global.window = {};
-require('/Coze/Drive/game/sakura-echo/js/story.js');
+require(path.join(__dirname, '..', 'js', 'story.js'));
 const STORY = window.STORY;
-const root = '/Coze/Drive/game/sakura-echo';
+const root = path.join(__dirname, '..');
 const endings = new Set(), errors = [], routesHit = new Set();
 const routeCastChecks = new Set(), routeCastErrors = new Set();
 let paths = 0, sayCount = 0;

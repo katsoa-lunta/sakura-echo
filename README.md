@@ -2,6 +2,8 @@
 
 春日校园纯爱视觉小说（galgame）。四月开学季，一张被风吹走的速写，让你邂逅美术部的樱井小春，也与青梅竹马早坂澪重新走近。
 
+**在线游玩：** https://katsoa-lunta.github.io/sakura-echo/
+
 ## 运行
 
 任意静态 HTTP 服务指向本目录即可，例如：
@@ -32,8 +34,8 @@ index.html          页面结构
 css/style.css       全部样式（标题 / 对话框 / 立绘 / 选项 / 结局 / 弹窗）
 js/story.js         剧本（指令式，含分支与好感判定）
 js/engine.js        视觉小说引擎
-assets/bg/          场景背景 ×6
-assets/chars/       立绘原图；cut/ 为透明背景立绘（每人 3 表情差分）
+assets/bg/          场景背景 ×7
+assets/chars/cut/    透明背景立绘（每人 3 表情差分）
 assets/cg/          标题主视觉 + 结局 CG
 assets/bgm/         原创钢琴配乐 ×3（title / daily / love）
 tools/validate.js   剧本全路径遍历验证（node tools/validate.js）
